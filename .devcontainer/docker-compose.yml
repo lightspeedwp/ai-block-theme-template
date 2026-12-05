@@ -2,14 +2,14 @@ version: '3.8'
 
 services:
   app:
-    image: mcr.microsoft.com/devcontainers/base:ubuntu
+    image: mcr.microsoft.com/devcontainers/base:ubuntu@sha256:e15941f70f26542ef9b0ef4bb64f88b8ecdfe8c3372e730ab6e405792805e742
     volumes:
       - ../..:/workspaces:cached
     working_dir: /workspace
     command: sleep infinity
     
   wordpress:
-    image: wordpress:latest
+    image: wordpress:latest@sha256:5514072bf6fadd563e98959724880fbc0afb99455a8644e878d373aabf7706d5
     ports:
       - "8080:80"
     environment:
@@ -24,7 +24,7 @@ services:
       - db
 
   db:
-    image: mysql:8.0
+    image: mysql:8.0@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b
     environment:
       MYSQL_DATABASE: wordpress
       MYSQL_USER: wordpress
