@@ -140,27 +140,53 @@ describe('Spacing Naming Conventions', () => {
 });
 
 describe('Style Variations', () => {
-  test('should have styles array defined', () => {
-    expect(themeJson.styles).toBeDefined();
-    expect(Array.isArray(themeJson.styles)).toBe(true);
+  const stylesDir = path.join(__dirname, '..', 'styles');
+  const styleFiles = [];
+
+  function collectJsonFiles(dir) {
+    fs.readdirSync(dir, { withFileTypes: true }).forEach((entry) => {
+      const entryPath = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        collectJsonFiles(entryPath);
+      } else if (entry.name.endsWith('.json')) {
+        styleFiles.push(entryPath);
+      }
+    });
+  }
+
+  collectJsonFiles(stylesDir);
+
+  test('should have parseable style variation files', () => {
+    expect(styleFiles.length).toBeGreaterThan(0);
+    styleFiles.forEach((file) => {
+      expect(() => JSON.parse(fs.readFileSync(file, 'utf-8'))).not.toThrow();
+    });
   });
 
-  test('should have expected style variations', () => {
-    const styleNames = themeJson.styles.map(style => style.name);
-    const expectedStyles = ['default', 'hero-light', 'hero-dark', 'cta', 'contrast', 'cards', 'feature', 'testimonial', 'gallery', 'pricing', 'stats', 'footer-cta'];
-    
-    expectedStyles.forEach(styleName => {
-      expect(styleNames).toContain(styleName);
+  test('should have expected section style variations', () => {
+    const expectedFiles = [
+      'section-hero.json',
+      'section-hero-dark.json',
+      'section-cta.json',
+      'section-contrast.json',
+      'section-cards.json',
+      'section-feature.json',
+      'section-testimonial.json',
+      'section-gallery.json',
+      'section-pricing.json',
+      'section-stats.json',
+      'section-footer-cta.json',
+    ];
+    const fileNames = styleFiles.map((file) => path.basename(file));
+    expectedFiles.forEach((fileName) => {
+      expect(fileNames).toContain(fileName);
     });
   });
 
   test('should use new naming conventions in style variations', () => {
-    const stylesWithSpacing = themeJson.styles.filter(style => 
-      style.styles && style.styles.spacing
-    );
-    
-    stylesWithSpacing.forEach(style => {
-      const spacingRefs = JSON.stringify(style.styles.spacing);
+    styleFiles.forEach((file) => {
+      const variation = JSON.parse(fs.readFileSync(file, 'utf-8'));
+      const spacingRefs = JSON.stringify(variation.styles && variation.styles.spacing || {});
       // Should use numeric slugs only
       if (spacingRefs.includes('--wp--preset--spacing--')) {
         expect(spacingRefs).toMatch(/--wp--preset--spacing--\d+/);

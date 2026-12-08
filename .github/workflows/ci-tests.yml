@@ -17,7 +17,7 @@ jobs:
     - name: Setup Node.js
       uses: actions/setup-node@v6
       with:
-        node-version: 20
+        node-version: 26
         cache: 'npm'
 
     - name: Install dependencies
@@ -26,16 +26,14 @@ jobs:
     - name: Install Playwright browsers
       run: npx playwright install --with-deps
 
-    - name: Setup WordPress environment
-      run: |
-        # This would typically set up a WordPress instance
-        # For now, we'll skip tests that require a live WordPress instance
-        echo "WordPress environment setup would go here"
+    - name: Start WordPress environment
+      run: npx wp-env start
 
     - name: Run Playwright tests
       run: npm run test:e2e
       env:
         CI: true
+        WP_BASE_URL: http://localhost:8888
 
     - name: Upload Playwright report
       uses: actions/upload-artifact@v4.6.2

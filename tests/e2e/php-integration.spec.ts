@@ -1,7 +1,7 @@
 import { test, expect } from './helpers/wordpress';
 
 test.describe('PHP Theme Integration Tests', () => {
-	test('should not show PHP errors on frontend', async ({ page, wp }) => {
+	test('should not show PHP errors on frontend', async ({ page }) => {
 		await page.goto('/');
 
 		// Check for PHP errors in the page source
@@ -43,10 +43,7 @@ test.describe('PHP Theme Integration Tests', () => {
 		await wp.testBlockEditor();
 	});
 
-	test('should load all templates without PHP errors', async ({
-		page,
-		wp,
-	}) => {
+	test('should load all templates without PHP errors', async ({ wp }) => {
 		const templates = [
 			'index',
 			'front-page',

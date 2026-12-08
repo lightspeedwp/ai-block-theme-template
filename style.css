@@ -3,7 +3,7 @@ Theme Name: AI Block Theme Template
 Description: Starter repository for WordPress block theme projects with AI support. Includes GitHub templates, issue/PR forms, Copilot path guidance, reusable prompts, custom chat modes, and reference schemas—plus theme.json, functions.php, patterns, and Playwright tests for scalable workflows.
 Author: LightspeedWP
 Author URI: https://github.com/lightspeedwp
-Version: 1.0.0
+Version: 1.0.1
 Requires at least: 6.0
 Tested up to: 6.4
 Requires PHP: 7.4
@@ -171,12 +171,13 @@ a:focus {
  * Maps legacy sizes to new token-based fluid typography system
  */
 :root {
+
 	/* Legacy vw-based hero headings → font-size-900 (Colossal) */
 	--legacy-hero-12vw: var(--wp--preset--font-size--900);
-	
+
 	/* Legacy clamp expressions → font-size-900 (Colossal) */
 	--legacy-banner-clamp: var(--wp--preset--font-size--900);
-	
+
 	/* Legacy px values → appropriate tokens */
 	--legacy-14px: var(--wp--preset--font-size--200); /* Base */
 	--legacy-12px: var(--wp--preset--font-size--100); /* Tiny */

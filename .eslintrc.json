@@ -15,6 +15,14 @@
   "overrides": [
     {
       "files": [
+        "tests/**/*.{js,jsx,ts,tsx}"
+      ],
+      "env": {
+        "jest": true
+      }
+    },
+    {
+      "files": [
         "**/*.ts",
         "**/*.tsx"
       ],

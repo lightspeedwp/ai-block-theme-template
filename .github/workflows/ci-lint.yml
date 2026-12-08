@@ -14,10 +14,8 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v6
         with:
-          node-version: 20
-      - run: npm ci || npm i --no-audit --no-fund
-      - run: npx eslint . || true
-      - run: npx prettier -c "**/*" || true
+          node-version: 26
+      - run: npm ci
       - run: npm run lint:js
 
   css:
@@ -27,9 +25,8 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v6
         with:
-          node-version: 20
-      - run: npm ci || npm i --no-audit --no-fund
-      - run: npx stylelint "**/*.{css,scss}" || true
+          node-version: 26
+      - run: npm ci
       - run: npm run lint:css
 
   markdown-json-yaml-shell:
@@ -39,7 +36,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version: 26
       - run: npm i -g markdownlint-cli @stoplight/spectral-cli shellcheck || true
       - run: markdownlint "**/*.md" || true
       - run: spectral lint "**/*.{json,yaml,yml}" -r .spectral.yaml || true
@@ -53,7 +50,7 @@ jobs:
       runs-on: ubuntu-latest
       steps:
         - uses: actions/checkout@v5
-        - uses: actions/setup-php@v4.6.2
+        - uses: shivammathur/setup-php@v2
           with:
             php-version: '8.2'
         - name: WPCS check

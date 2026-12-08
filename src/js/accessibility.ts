@@ -80,7 +80,7 @@ export function announceContentChange(message: string): void {
  * @param {string} message  - The message to announce
  * @param {string} priority - The priority level (polite or assertive)
  */
-function announceToScreenReader(
+export function announceToScreenReader(
 	message: string,
 	priority: string = 'polite'
 ): void {

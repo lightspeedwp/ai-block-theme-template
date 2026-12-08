@@ -15,7 +15,11 @@ function initTheme() {
 
 	// Apply theme styles
 	const themeStyles = generateThemeStyles();
-	// Theme initialized - console statement removed for production
+	if (themeStyles) {
+		const styleElement = document.createElement('style');
+		styleElement.textContent = themeStyles;
+		document.head.appendChild(styleElement);
+	}
 
 	// Setup responsive behavior
 	setupResponsiveFeatures();
@@ -38,13 +42,13 @@ function setupResponsiveFeatures() {
 	if (mainContent) {
 		applyResponsiveStyles(mainContent as HTMLElement, {
 			mobile: {
-				spacing: { padding: '1rem' },
+				padding: '1rem',
 			},
 			tablet: {
-				spacing: { padding: '2rem' },
+				padding: '2rem',
 			},
 			desktop: {
-				spacing: { padding: '3rem' },
+				padding: '3rem',
 			},
 		});
 	}

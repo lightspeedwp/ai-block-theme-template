@@ -1,3 +1,4 @@
+{
   "$schema": "https://schemas.wp.org/trunk/theme.json",
   "version": 3,
   "title": "AI Block Theme Template",
@@ -66,7 +67,29 @@
           "name": "Turquoise Amethyst Frost",
           "slug": "turquoise-amethyst-frost",
           "color": "#345C32"
-        }
+        },
+  { "slug": "base", "name": "Base", "color": "#FFFFFF" },
+  { "slug": "contrast", "name": "Contrast", "color": "#1A1A1A" },
+  { "slug": "primary", "name": "Primary", "color": "#40A8D8" },
+  { "slug": "neutral-0", "name": "Neutral 0", "color": "#FFFFFF" },
+  { "slug": "neutral-100", "name": "Neutral 100", "color": "#F5F5F5" },
+  { "slug": "neutral-200", "name": "Neutral 200", "color": "#E9ECEF" },
+  { "slug": "neutral-300", "name": "Neutral 300", "color": "#CCCCCC" },
+  { "slug": "neutral-400", "name": "Neutral 400", "color": "#ADB5BD" },
+  { "slug": "neutral-500", "name": "Neutral 500", "color": "#888888" },
+  { "slug": "neutral-600", "name": "Neutral 600", "color": "#666666" },
+  { "slug": "neutral-700", "name": "Neutral 700", "color": "#495057" },
+  { "slug": "neutral-800", "name": "Neutral 800", "color": "#343A40" },
+  { "slug": "neutral-900", "name": "Neutral 900", "color": "#212529" },
+  { "slug": "accent-100", "name": "Accent 100", "color": "#D3045D" },
+  { "slug": "accent-200", "name": "Accent 200", "color": "#F47AB2" },
+  { "slug": "accent-300", "name": "Accent 300", "color": "#A162A1" },
+  { "slug": "accent-400", "name": "Accent 400", "color": "#0C8EF4" },
+  { "slug": "accent-500", "name": "Accent 500", "color": "#0C287B" },
+  { "slug": "accent-600", "name": "Accent 600", "color": "#FC0C04" },
+  { "slug": "accent-700", "name": "Accent 700", "color": "#F5BF0F" },
+  { "slug": "accent-800", "name": "Accent 800", "color": "#F2720C" },
+  { "slug": "accent-900", "name": "Accent 900", "color": "#150D0D" }
       ]
     },
     "typography": {
@@ -334,40 +357,6 @@
         "color": {
           "text": "var(--wp--preset--color--primary)"
         },
-        ":hover": {
-          "color": {
-            "text": "var(--wp--preset--color--secondary)"
-          }
-        },
-        ":focus": {
-          "outline": {
-            "width": "2px",
-            "style": "solid",
-            "color": "var(--wp--preset--color--primary)",
-            "offset": "2px"
-  { "slug": "base", "name": "Base", "color": "#FFFFFF" },
-  { "slug": "contrast", "name": "Contrast", "color": "#1A1A1A" },
-  { "slug": "primary", "name": "Primary", "color": "#40A8D8" },
-  { "slug": "neutral-0", "name": "Neutral 0", "color": "#FFFFFF" },
-  { "slug": "neutral-100", "name": "Neutral 100", "color": "#F5F5F5" },
-  { "slug": "neutral-200", "name": "Neutral 200", "color": "#E9ECEF" },
-  { "slug": "neutral-300", "name": "Neutral 300", "color": "#CCCCCC" },
-  { "slug": "neutral-400", "name": "Neutral 400", "color": "#ADB5BD" },
-  { "slug": "neutral-500", "name": "Neutral 500", "color": "#888888" },
-  { "slug": "neutral-600", "name": "Neutral 600", "color": "#666666" },
-  { "slug": "neutral-700", "name": "Neutral 700", "color": "#495057" },
-  { "slug": "neutral-800", "name": "Neutral 800", "color": "#343A40" },
-  { "slug": "neutral-900", "name": "Neutral 900", "color": "#212529" },
-  { "slug": "accent-100", "name": "Accent 100", "color": "#D3045D" },
-  { "slug": "accent-200", "name": "Accent 200", "color": "#F47AB2" },
-  { "slug": "accent-300", "name": "Accent 300", "color": "#A162A1" },
-  { "slug": "accent-400", "name": "Accent 400", "color": "#0C8EF4" },
-  { "slug": "accent-500", "name": "Accent 500", "color": "#0C287B" },
-  { "slug": "accent-600", "name": "Accent 600", "color": "#FC0C04" },
-  { "slug": "accent-700", "name": "Accent 700", "color": "#F5BF0F" },
-  { "slug": "accent-800", "name": "Accent 800", "color": "#F2720C" },
-  { "slug": "accent-900", "name": "Accent 900", "color": "#150D0D" }
-        },
         "spacing": {
           "padding": {
             "top": "var(--wp--preset--spacing--20)",
@@ -427,16 +416,8 @@
       },
       "h6": {
         "typography": {
-      { "fontFamily": "Roboto, Archivo Black, sans-serif", "name": "Garnet Sunrise", "slug": "garnet-sunrise" },
-      { "fontFamily": "Open Sans, Bitter, sans-serif", "name": "Amber Obsidian", "slug": "amber-obsidian" },
-      { "fontFamily": "Montserrat, Source Sans 3, sans-serif", "name": "Sapphire Coral", "slug": "sapphire-coral" },
-      { "fontFamily": "Josefin Sans, Cardo, serif", "name": "Emerald Ruby", "slug": "emerald-ruby" },
-      { "fontFamily": "Lato, Abril Fatface, sans-serif", "name": "Crimson Amethyst", "slug": "crimson-amethyst" },
-      { "fontFamily": "Raleway, Merriweather, serif", "name": "Sunset Topaz", "slug": "sunset-topaz" },
-      { "fontFamily": "Nunito, Alegreya, sans-serif", "name": "Mermaid Garnet", "slug": "mermaid-garnet" },
-      { "fontFamily": "Lora, Merriweather, serif", "name": "Turquoise Amethyst", "slug": "turquoise-amethyst" },
-      { "fontFamily": "Ubuntu, Rokkitt, sans-serif", "name": "Sapphire Coral Alt", "slug": "sapphire-coral-alt" },
-      { "fontFamily": "Source Sans 3, Cabin, sans-serif", "name": "Amber Obsidian Alt", "slug": "amber-obsidian-alt" }
+          "fontSize": "var(--wp--preset--font-size--300)"
+        }
       },
       "core/post-title": {
         "typography": {
@@ -491,15 +472,9 @@
   },
   "templateParts": [
     {
-        { "slug": "font-size-100", "name": "Tiny", "size": "0.75rem" },
-        { "slug": "font-size-200", "name": "Base", "size": "1rem" },
-        { "slug": "font-size-300", "name": "Small", "size": "1.25rem" },
-        { "slug": "font-size-400", "name": "Medium", "size": "1.5rem" },
-        { "slug": "font-size-500", "name": "Large", "size": "2rem" },
-        { "slug": "font-size-600", "name": "X-Large", "size": "2.5rem" },
-        { "slug": "font-size-700", "name": "Huge", "size": "3rem" },
-        { "slug": "font-size-800", "name": "Gigantic", "size": "4rem" },
-        { "slug": "font-size-900", "name": "Colossal", "size": "5rem" }
+      "name": "mermaid-garnet-symphony",
+      "label": "Mermaid Garnet Symphony",
+      "blockTypes": ["core/group", "core/cover", "core/columns"],
       "styles": {
         "color": { "background": "#C90184", "text": "#B8062A" },
         "typography": {
