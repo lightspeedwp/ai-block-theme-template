@@ -1,6 +1,6 @@
 {
   "name": "ai-block-theme-template",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Starter repository for WordPress block theme projects with AI support",
   "author": "LightspeedWP",
   "license": "GPL-2.0-or-later",
@@ -15,22 +15,12 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/lightspeedwp/ai-block-theme-template.git"
-    "devDependencies": {
-      "ajv": "^8.12.0",
-      "ajv-cli": "^5.0.0",
-      "prettier": "^3.0.0"
-    },
-    "scripts": {
-      "validate:theme-json": "npx ajv validate --spec=draft7 --all-errors -s https://schemas.wp.org/trunk/theme.json -d theme.json -d styles/**/*.json --errors=json > reports/theme-json/errors.json",
-      "format:theme-json": "npx prettier --write theme.json styles/**/*.json",
-      "summarise:theme-json": "node scripts/summarise-errors.js reports/theme-json/errors.json > reports/theme-json/report.md || true"
-    },
   },
   "bugs": {
     "url": "https://github.com/lightspeedwp/ai-block-theme-template/issues"
   },
   "engines": {
-    "node": ">=18.0.0",
+    "node": ">=20.0.0",
     "npm": ">=9.0.0"
   },
   "main": "index.js",
@@ -56,7 +46,7 @@
     "@wordpress/browserslist-config": "^5.0.0",
     "@wordpress/dependency-extraction-webpack-plugin": "^4.0.0",
     "@wordpress/e2e-test-utils-playwright": "1.32.0",
-    "@wordpress/env": "^8.0.0",
+    "@wordpress/env": "^10.0.0",
     "@wordpress/eslint-plugin": "^17.0.0",
     "@wordpress/jest-console": "^7.0.0",
     "@wordpress/jest-preset-default": "^11.0.0",
@@ -121,7 +111,10 @@
     "contributors:generate": "all-contributors generate",
     "env:start": "@wordpress/env start",
     "env:stop": "@wordpress/env stop",
-    "env:destroy": "@wordpress/env destroy"
+    "env:destroy": "@wordpress/env destroy",
+    "validate:theme-json": "npx ajv validate --spec=draft7 --all-errors -s https://schemas.wp.org/trunk/theme.json -d theme.json -d styles/**/*.json --errors=json > reports/theme-json/errors.json",
+    "format:theme-json": "npx prettier --write theme.json styles/**/*.json",
+    "summarise:theme-json": "node scripts/summarise-errors.js reports/theme-json/errors.json > reports/theme-json/report.md || true"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx}": [

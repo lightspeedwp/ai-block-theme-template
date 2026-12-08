@@ -16,6 +16,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.0.1] - 2026-12-08
+
+### Fixed
+
+- Repaired `package.json` and `theme.json`, which were invalid JSON on `develop`, and regenerated `package-lock.json` and `composer.lock` so `npm ci` and `composer install` succeed.
+- Restored the semantic colour palette, link styles and template part metadata in `theme.json`.
+- Fixed the ESLint and Stylelint configuration to use the installed toolchain, and fixed the lint errors it surfaced.
+- Updated GitHub Actions workflows: removed the duplicate markdown-lint workflow, corrected the PHP setup action, moved to Node 26.
+
+### Security
+
+- Updated vulnerable transitive npm dependencies with `npm audit fix`.
+
 ## [0.2.0] - 2025-10-10
 
 > Release PR: [#9](https://github.com/lightspeedwp/ai-block-theme-template/pull/9)

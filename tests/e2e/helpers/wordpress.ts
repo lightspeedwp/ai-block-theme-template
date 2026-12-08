@@ -100,7 +100,7 @@ export class WordPressHelpers {
 		await this.page.waitForSelector('.block-editor-page');
 
 		// Check for JavaScript errors that might indicate PHP issues
-		const logs: any[] = [];
+		const logs: string[] = [];
 		this.page.on('console', (msg) => {
 			if (msg.type() === 'error') {
 				logs.push(msg.text());

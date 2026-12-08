@@ -116,3 +116,4 @@ tmp/
 /.wp-env.override.json
 /wp-content/
 /wordpress/
+coverage

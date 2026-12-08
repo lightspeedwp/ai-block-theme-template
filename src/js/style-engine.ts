@@ -4,10 +4,42 @@
 import * as styleEngine from '@wordpress/style-engine';
 
 /**
+ * Style values accepted by the dynamic style helpers.
+ */
+interface StyleConfig {
+	backgroundColor?: string;
+	textColor?: string;
+	fontSize?: string;
+	padding?: string;
+	margin?: string;
+	mobile?: StyleConfig;
+	tablet?: StyleConfig;
+	desktop?: StyleConfig;
+}
+
+/**
+ * Subset of block attributes used to generate block styles.
+ */
+interface BlockAttributes {
+	backgroundColor?: string;
+	textColor?: string;
+	style?: {
+		typography?: {
+			fontSize?: string;
+			fontFamily?: string;
+		};
+		spacing?: {
+			padding?: string;
+			margin?: string;
+		};
+	};
+}
+
+/**
  * Generate theme styles using WordPress Style Engine
  */
-export function generateThemeStyles() {
-	const styles = styleEngine.generateStyles({
+export function generateThemeStyles(): string {
+	const styles = styleEngine.compileCSS({
 		spacing: {
 			padding: '1rem',
 			margin: '0.5rem',
@@ -36,7 +68,10 @@ export function generateThemeStyles() {
  * @param {HTMLElement} element     - The element to apply styles to
  * @param {any}         styleConfig - The style configuration object
  */
-function applyDynamicStyles(element: HTMLElement, styleConfig: any): void {
+function applyDynamicStyles(
+	element: HTMLElement,
+	styleConfig: StyleConfig
+): void {
 	// Apply basic styles
 	if (styleConfig.backgroundColor) {
 		element.style.backgroundColor = styleConfig.backgroundColor;
@@ -61,7 +96,10 @@ function applyDynamicStyles(element: HTMLElement, styleConfig: any): void {
  * @param {HTMLElement} element     - The element to apply styles to
  * @param {any}         styleConfig - The style configuration object
  */
-function applyResponsiveStyles(element: HTMLElement, styleConfig: any): void {
+function applyResponsiveStyles(
+	element: HTMLElement,
+	styleConfig: StyleConfig
+): void {
 	const breakpoints = ['mobile', 'tablet', 'desktop'];
 
 	breakpoints.forEach((device) => {
@@ -92,10 +130,12 @@ function getMediaQuery(device: string): string {
 /**
  * Generate block styles from attributes
  *
- * @param {any} blockAttributes - The block attributes object
- * @return {any} The generated styles object
+ * @param {BlockAttributes} blockAttributes - The block attributes object
+ * @return {Record<string, string | undefined>} The generated styles object
  */
-function generateBlockStyles(blockAttributes: any): any {
+function generateBlockStyles(
+	blockAttributes: BlockAttributes
+): Record<string, string | undefined> {
 	return {
 		backgroundColor: blockAttributes?.backgroundColor,
 		textColor: blockAttributes?.textColor,

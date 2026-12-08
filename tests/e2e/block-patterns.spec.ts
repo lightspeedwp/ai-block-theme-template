@@ -22,7 +22,7 @@ test.describe('Block Patterns Tests', () => {
 	];
 
 	// Test each pattern individually
-	patterns.forEach(({ name, slug, category, searchTerm, expectedContent, description }) => {
+	patterns.forEach(({ name, slug, searchTerm, expectedContent }) => {
 		test.describe(`Pattern: ${name}`, () => {
 
 			test(`should appear in block inserter`, async ({ page, wp }) => {

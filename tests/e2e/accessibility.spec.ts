@@ -11,7 +11,7 @@ test.describe('Accessibility Tests', () => {
 		{ name: 'Front Page', path: '/', templateFile: 'front-page.html' }
 	];
 
-	templates.forEach(({ name, path, templateFile }) => {
+	templates.forEach(({ name, path }) => {
 		test.describe(`${name} Template Accessibility`, () => {
 			
 			test(`should have proper ARIA landmarks on ${name}`, async ({ page }) => {
@@ -21,15 +21,10 @@ test.describe('Accessibility Tests', () => {
 				// Wait for page to load completely
 				await expect(page.locator('body')).toBeVisible();
 				
-				// Test ARIA landmarks with flexible snapshot
-				// This uses a flexible approach that adapts to actual content
-				const landmarks = page.getByRole('banner').or(page.getByRole('navigation')).or(page.getByRole('main')).or(page.getByRole('complementary')).or(page.getByRole('contentinfo'));
-				
 				// Check that we have at least the essential landmarks
 				await expect(page.getByRole('main')).toBeVisible({ timeout: 10000 });
 				
 				// More flexible ARIA snapshot that focuses on structure
-				const mainContent = page.getByRole('main');
 				await expect(page).toMatchAriaSnapshot(`
 					- banner:
 					- navigation:
@@ -229,7 +224,7 @@ test.describe('Accessibility Tests', () => {
 		test('should maintain consistent navigation structure across templates', async ({ page }) => {
 			// Test navigation consistency across different templates
 			const testPages = ['/', '/hello-world/'];
-			const navStructures: any[] = [];
+			const navStructures: string[][] = [];
 			
 			for (const testPage of testPages) {
 				await page.goto(testPage);
@@ -251,14 +246,13 @@ test.describe('Accessibility Tests', () => {
 		test('should have consistent landmark structure across templates', async ({ page }) => {
 			// Test that landmark roles are consistent across key templates
 			const testPages = ['/', '/hello-world/'];
-			const landmarkStructures: any[] = [];
+			const landmarkStructures: string[][] = [];
 			
 			for (const testPage of testPages) {
 				await page.goto(testPage);
 				await expect(page.locator('body')).toBeVisible();
 				
 				// Get all landmark roles
-				const landmarks = await page.locator('[role="banner"], [role="navigation"], [role="main"], [role="complementary"], [role="contentinfo"], header, nav, main, aside, footer').allTextContents();
 				const landmarkTypes = await page.locator('[role="banner"], [role="navigation"], [role="main"], [role="complementary"], [role="contentinfo"], header, nav, main, aside, footer').evaluateAll((elements) => {
 					return elements.map(el => el.tagName.toLowerCase() + (el.getAttribute('role') ? `[${el.getAttribute('role')}]` : ''));
 				});
