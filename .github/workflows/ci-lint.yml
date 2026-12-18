@@ -11,8 +11,8 @@ jobs:
     name: ESLint & Prettier
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 20
       - run: npm ci || npm i --no-audit --no-fund
@@ -24,8 +24,8 @@ jobs:
     name: Stylelint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 20
       - run: npm ci || npm i --no-audit --no-fund
@@ -36,8 +36,8 @@ jobs:
     name: MD / Spectral / ShellCheck
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 20
       - run: npm i -g markdownlint-cli @stoplight/spectral-cli shellcheck || true
@@ -52,12 +52,12 @@ jobs:
       name: WPCS
       runs-on: ubuntu-latest
       steps:
-        - uses: actions/checkout@v5
+        - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         - uses: actions/setup-php@v4.6.2
           with:
             php-version: '8.2'
         - name: WPCS check
-          uses: 10up/wpcs-action@stable
+          uses: 10up/wpcs-action@39f1a9eb6139795e6798d11b51eeecf5a9678ccc # stable
           with:
             standard: 'WordPress' # Standard to use. Accepts WordPress|WordPress-Core|WordPress-Docs|WordPress-Extra|WordPress-VIP-Go|WordPressVIPMinimum|10up-Default.
             extra_args: '--report-json=./phpcs.json'
