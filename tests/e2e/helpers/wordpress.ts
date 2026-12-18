@@ -100,7 +100,7 @@ export class WordPressHelpers {
 		await this.page.waitForSelector('.block-editor-page');
 
 		// Check for JavaScript errors that might indicate PHP issues
-		const logs: any[] = [];
+		const logs: string[] = [];
 		this.page.on('console', (msg) => {
 			if (msg.type() === 'error') {
 				logs.push(msg.text());
@@ -113,7 +113,7 @@ export class WordPressHelpers {
 
 		// Check for errors
 		if (logs.length > 0) {
-			// eslint-disable-next-line no-console
+			 
 			console.warn('JavaScript errors detected:', logs);
 		}
 	}

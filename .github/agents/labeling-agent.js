@@ -27,7 +27,7 @@
 const { Octokit } = require('@octokit/rest');
 const core = require('@actions/core');
 const github = require('@actions/github');
-const path = require('path');
+
 
 // Standard label categories and patterns per LightSpeed conventions
 const LABEL_CATEGORIES = {
@@ -358,25 +358,13 @@ async function analyzePullRequestForLabels(pr, files) {
 }
 
 /**
- * Estimate change size based on line changes
- */
-function estimateChangeSize(changes) {
-  if (changes <= 10) return 'size:xs';
-  if (changes <= 50) return 'size:s';
-  if (changes <= 200) return 'size:m';
-  if (changes <= 500) return 'size:l';
-  if (changes <= 1000) return 'size:xl';
-  return 'size:xxl';
-}
-
-/**
  * Find standard label for a given input
  */
 function findStandardLabel(input) {
   const normalized = input.toLowerCase().trim();
 
   // Direct matches
-  for (const [category, config] of Object.entries(LABEL_CATEGORIES)) {
+  for (const [, config] of Object.entries(LABEL_CATEGORIES)) {
     const fullLabel = `${config.prefix}${normalized}`;
     if (config.labels.includes(normalized)) {
       return fullLabel;
@@ -519,7 +507,7 @@ function isStandardLabel(labelName) {
 function generateExpectedLabels() {
   const labels = [];
 
-  Object.entries(LABEL_CATEGORIES).forEach(([categoryName, config]) => {
+  Object.entries(LABEL_CATEGORIES).forEach(([, config]) => {
     config.labels.forEach(label => {
       labels.push({
         name: `${config.prefix}${label}`,

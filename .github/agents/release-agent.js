@@ -192,7 +192,7 @@ async function validateRequiredFiles(octokit, context) {
         await validateVersionFile(content, result);
       }
       
-    } catch (error) {
+    } catch {
       result.issues.push({
         type: 'missing_file',
         message: `Required file missing: ${file}`,
@@ -238,7 +238,7 @@ async function validatePackageJson(content, result) {
       }
     }
     
-  } catch (error) {
+  } catch {
     result.issues.push({
       type: 'invalid_json',
       message: 'package.json contains invalid JSON',
@@ -300,7 +300,7 @@ async function validateVersionConsistency(octokit, context) {
       versions.changelog = versionMatch[1];
     }
     
-  } catch (error) {
+  } catch {
     // Files may not exist, will be caught by file validation
   }
   
@@ -361,7 +361,7 @@ async function validateChangelog(octokit, context) {
       });
     }
     
-  } catch (error) {
+  } catch {
     result.issues.push({
       type: 'changelog_missing',
       message: 'CHANGELOG.md file not found',
@@ -406,7 +406,7 @@ async function validateTestStatus(octokit, context) {
       });
     }
     
-  } catch (error) {
+  } catch {
     result.warnings.push({
       type: 'status_unavailable',
       message: 'Unable to determine test status',
@@ -444,7 +444,7 @@ async function validateDocumentation(octokit, context) {
       });
     }
     
-  } catch (error) {
+  } catch {
     result.warnings.push({
       type: 'readme_check_failed',
       message: 'Unable to validate README.md',
@@ -475,7 +475,7 @@ async function validateDependencies(octokit, context) {
       });
     }
     
-  } catch (error) {
+  } catch {
     // Vulnerability alerts may not be available
     result.warnings.push({
       type: 'security_check_unavailable',
@@ -489,7 +489,7 @@ async function validateDependencies(octokit, context) {
 /**
  * Prepare release (create release branch, update versions, etc.)
  */
-async function prepareRelease(octokit, context) {
+async function prepareRelease() {
   log('Preparing release...');
   
   if (config.dryRun) {
@@ -509,7 +509,7 @@ async function prepareRelease(octokit, context) {
 /**
  * Finalize release (create tags, publish release)
  */
-async function finalizeRelease(octokit, context) {
+async function finalizeRelease() {
   log('Finalizing release...');
   
   if (config.dryRun) {
@@ -529,7 +529,7 @@ async function finalizeRelease(octokit, context) {
 /**
  * Post-release actions
  */
-async function postReleaseActions(octokit, context) {
+async function postReleaseActions() {
   log('Executing post-release actions...');
   
   if (config.dryRun) {

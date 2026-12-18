@@ -22,7 +22,7 @@ test.describe('Block Patterns Tests', () => {
 	];
 
 	// Test each pattern individually
-	patterns.forEach(({ name, slug, category, searchTerm, expectedContent, description }) => {
+	patterns.forEach(({ name, slug, searchTerm, expectedContent }) => {
 		test.describe(`Pattern: ${name}`, () => {
 
 			test(`should appear in block inserter`, async ({ page, wp }) => {
@@ -74,9 +74,9 @@ test.describe('Block Patterns Tests', () => {
 					// If specific pattern not found, check if patterns are loaded at all
 					const anyPattern = page.locator('.block-editor-block-patterns-list__item, [class*="pattern"]').first();
 					if (await anyPattern.isVisible()) {
-						test.info().log(`Pattern "${name}" not found in inserter, but other patterns are visible. This may indicate the pattern is not registered or needs different search terms.`);
+						test.info().annotations.push({ type: 'info', description: `Pattern "${name}" not found in inserter, but other patterns are visible. This may indicate the pattern is not registered or needs different search terms.` });
 					} else {
-						test.info().log('No patterns found in inserter. Pattern system may not be fully loaded.');
+						test.info().annotations.push({ type: 'info', description: 'No patterns found in inserter. Pattern system may not be fully loaded.' });
 					}
 					
 					// Test passes but logs the issue - this is acceptable for development
@@ -127,7 +127,7 @@ test.describe('Block Patterns Tests', () => {
 						await patternByName.click();
 					} else {
 						// Pattern not found in inserter, skip insertion test
-						test.info().log(`Pattern "${name}" not found for insertion. Skipping insertion test.`);
+						test.info().annotations.push({ type: 'info', description: `Pattern "${name}" not found for insertion. Skipping insertion test.` });
 						return;
 					}
 					
@@ -149,7 +149,7 @@ test.describe('Block Patterns Tests', () => {
 					expect(contentFound).toBeTruthy();
 					
 				} catch (error) {
-					// eslint-disable-next-line no-console
+					 
 					console.log(`Error inserting pattern "${name}": ${error}`);
 					// Test passes but logs the issue
 					expect(true).toBeTruthy();
@@ -248,7 +248,7 @@ test.describe('Block Patterns Tests', () => {
 					}
 					
 				} catch (error) {
-					test.info().log(`Error testing publication for pattern "${name}": ${error}`);
+					test.info().annotations.push({ type: 'info', description: `Error testing publication for pattern "${name}": ${error}` });
 					// Test passes but logs the issue
 					expect(true).toBeTruthy();
 				}
@@ -315,7 +315,7 @@ test.describe('Block Patterns Tests', () => {
 				if (hasPatternFeatures) {
 					expect(hasPatternFeatures).toBeTruthy();
 				} else {
-					// eslint-disable-next-line no-console
+					 
 					console.log('Pattern features not immediately visible in site editor');
 				}
 			} else {

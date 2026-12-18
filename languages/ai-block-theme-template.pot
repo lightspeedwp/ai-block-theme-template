@@ -11,18 +11,18 @@ msgstr ""
 msgid "Skipped to main content"
 msgstr ""
 
-#: src/js/theme.ts:28
+#: src/js/theme.ts:32
 msgid "Theme interactive features loaded"
 msgstr ""
 
-#: src/js/theme.ts:70
+#: src/js/theme.ts:74
 msgid "Menu closed"
 msgstr ""
 
-#: src/js/theme.ts:71
+#: src/js/theme.ts:75
 msgid "Menu opened"
 msgstr ""
 
-#: src/js/theme.ts:87
+#: src/js/theme.ts:91
 msgid "Skipped to content"
 msgstr ""
