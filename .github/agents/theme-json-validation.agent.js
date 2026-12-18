@@ -1,5 +1,5 @@
 // Theme JSON Validation Agent stub (Node.js)
-/* eslint-disable */
+ 
 // last_updated: 2025-10-17
 
 /**

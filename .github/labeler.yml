@@ -26,7 +26,7 @@ area:ci:
   - '**/*_test.php'
   - '**/*Test.php'
   - '.editorconfig'
-  - '.eslintrc.js'
+  - 'eslint.config.cjs'
   - 'phpcs.xml'
   - changed-files:
       any-glob-to-any-file:

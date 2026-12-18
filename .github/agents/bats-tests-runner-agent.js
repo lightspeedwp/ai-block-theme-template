@@ -146,7 +146,7 @@ async function getAllScriptAndTestFiles(octokit, context) {
         files.push({ filename: item.path, status: 'existing' });
       }
     }
-  } catch (error) {
+  } catch {
     log('Scripts directory not found or inaccessible', 'warning');
   }
   
@@ -163,7 +163,7 @@ async function getAllScriptAndTestFiles(octokit, context) {
         files.push({ filename: item.path, status: 'existing' });
       }
     }
-  } catch (error) {
+  } catch {
     log('Tests directory not found or inaccessible', 'warning');
   }
   
@@ -189,7 +189,7 @@ async function analyzeScriptTestCoverage(octokit, context, scriptFile, report) {
     report.scriptsCovered++;
     await analyzeTestFileForScript(octokit, context, scriptFile, expectedTestFile, report);
     
-  } catch (error) {
+  } catch {
     // Test file doesn't exist
     report.scriptsUncovered.push({
       script: scriptFile.filename,
@@ -350,7 +350,7 @@ async function analyzeTestRunners(octokit, context, report) {
       const runnerContent = Buffer.from(content.content, 'base64').toString('utf8');
       await analyzeRunnerScript(runnerFile, runnerContent, report);
       
-    } catch (error) {
+    } catch {
       // Runner file doesn't exist - suggest creation
       if (runnerFile === 'tests/run-tests.sh') {
         report.runnerIssues.push({

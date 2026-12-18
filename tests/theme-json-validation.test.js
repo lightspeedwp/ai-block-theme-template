@@ -14,7 +14,7 @@ let themeJson;
 try {
   themeJson = JSON.parse(themeJsonContent);
 } catch (error) {
-  throw new Error(`Invalid JSON in theme.json: ${error.message}`);
+  throw new Error(`Invalid JSON in theme.json: ${error.message}`, { cause: error });
 }
 
 describe('Theme JSON Structure', () => {

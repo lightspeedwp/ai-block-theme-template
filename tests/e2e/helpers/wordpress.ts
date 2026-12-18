@@ -113,7 +113,7 @@ export class WordPressHelpers {
 
 		// Check for errors
 		if (logs.length > 0) {
-			// eslint-disable-next-line no-console
+			 
 			console.warn('JavaScript errors detected:', logs);
 		}
 	}

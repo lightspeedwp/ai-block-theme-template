@@ -44,7 +44,7 @@ const LINTER_CONFIGS = {
     excludedRules: ['MD013'], // Line length often excluded
   },
   eslint: {
-    configFile: '.eslintrc.json',
+    configFile: 'eslint.config.cjs',
     extensions: ['.js', '.mjs', '.jsx', '.ts', '.tsx'],
     requiredRules: ['no-unused-vars', 'no-console', 'semi', 'quotes'],
     excludedRules: [],
@@ -259,7 +259,7 @@ async function validateMarkdownLintConfig(content, report) {
       }
     }
     
-  } catch (error) {
+  } catch {
     report.configurationIssues.push({
       type: 'markdownlint_invalid',
       message: 'Invalid JSON in .markdownlint.json',
@@ -273,35 +273,14 @@ async function validateMarkdownLintConfig(content, report) {
  * Validate ESLint configuration
  */
 async function validateESLintConfig(content, report) {
-  try {
-    const config = JSON.parse(content);
-    
-    // Check for extends
-    if (!config.extends || !Array.isArray(config.extends)) {
-      report.configurationIssues.push({
-        type: 'eslint_extends',
-        message: 'ESLint config should extend recommended configurations',
-        severity: 'warning',
-        suggestion: 'Add "extends": ["eslint:recommended"] to .eslintrc.json',
-      });
-    }
-    
-    // Check for environment settings
-    if (!config.env) {
-      report.configurationIssues.push({
-        type: 'eslint_env',
-        message: 'ESLint config should specify environment (node, browser, es6)',
-        severity: 'warning',
-        suggestion: 'Add "env" section to .eslintrc.json',
-      });
-    }
-    
-  } catch (error) {
+  // eslint.config.cjs is a JavaScript flat config, not JSON: check that it
+  // exports a config instead of looking for legacy extends/env keys.
+  if (!/module\.exports|export default/.test(content)) {
     report.configurationIssues.push({
       type: 'eslint_invalid',
-      message: 'Invalid JSON in .eslintrc.json',
+      message: 'Invalid ESLint flat config in eslint.config.cjs',
       severity: 'error',
-      suggestion: 'Fix JSON syntax errors in .eslintrc.json',
+      suggestion: 'Export a flat config array from eslint.config.cjs',
     });
   }
 }
@@ -325,7 +304,7 @@ async function validatePrettierConfig(content, report, linterConfig) {
       }
     }
     
-  } catch (error) {
+  } catch {
     report.configurationIssues.push({
       type: 'prettier_invalid',
       message: 'Invalid JSON in .prettierrc',
@@ -473,12 +452,12 @@ async function analyzeChangedFilesLinting(octokit, context, report) {
  */
 async function analyzeFileForLinting(octokit, context, file, report) {
   const extension = path.extname(file.filename);
-  const basename = path.basename(file.filename);
+
   
   // Determine applicable linters
   const applicableLinters = Object.entries(LINTER_CONFIGS)
-    .filter(([_, config]) => config.extensions.includes(extension))
-    .map(([linter, _]) => linter);
+    .filter(([, config]) => config.extensions.includes(extension))
+    .map(([linter]) => linter);
   
   if (applicableLinters.length === 0) {
     return; // No linters apply to this file type
@@ -589,7 +568,7 @@ async function performShellScriptChecks(filename, lines, report) {
     .map((line, index) => ({ line, index: index + 1 }))
     .filter(({ line }) => {
       // Simple regex to catch common unquoted variable patterns
-      return /\$[A-Za-z_][A-Za-z0-9_]*(?!\s*[=\[]|\s*\))/.test(line) && 
+      return /\$[A-Za-z_][A-Za-z0-9_]*(?!\s*[=[]|\s*\))/.test(line) && 
              !line.includes('"$') && !line.includes("'$");
     })
     .slice(0, 3); // Limit to first 3 occurrences

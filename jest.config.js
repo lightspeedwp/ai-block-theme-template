@@ -1,5 +1,5 @@
 // Jest configuration for TypeScript testing
-// eslint-disable-next-line @typescript-eslint/no-require-imports
+
 const { defaults: tsjPreset } = require('ts-jest/presets'); // TypeScript Jest presets
 
 module.exports = {
@@ -20,7 +20,11 @@ module.exports = {
 	resetMocks: true, // Reset mock state between tests
 	resetModules: true, // Reset module registry between tests
 	testEnvironment: 'node', // Use Node.js environment for testing
-	testPathIgnorePatterns: ['<rootDir>/node_modules/'], // Paths to ignore during testing
+	testPathIgnorePatterns: [
+		'<rootDir>/node_modules/',
+		'<rootDir>/.wt/',
+		'<rootDir>/.scratch/',
+	], // Paths to ignore during testing
 	transform: {
 		...tsjPreset.transform, // Use TypeScript transformation presets
 	},

@@ -25,14 +25,16 @@ test.describe('Accessibility Tests', () => {
 				await expect(page.getByRole('main')).toBeVisible({ timeout: 10000 });
 				
 				// More flexible ARIA snapshot that focuses on structure
-				await expect(page).toMatchAriaSnapshot(`
-					- banner:
-					- navigation:
-					- main:
-						- heading:
-					- complementary:
-					- contentinfo:
-				`);
+				await expect(page).toMatchAriaSnapshot(
+					[
+						'- banner:',
+						'- navigation:',
+						'- main:',
+						'  - heading:',
+						'- complementary:',
+						'- contentinfo:',
+					].join('\n')
+				);
 			});
 
 			test(`should have proper heading hierarchy on ${name}`, async ({ page }) => {
@@ -156,7 +158,7 @@ test.describe('Accessibility Tests', () => {
 				} else {
 					// Log that skip links are not implemented yet but test passes
 					// Log using Playwright's test reporter
-					test.info().log(`Skip links not found on ${name} - this is acceptable for development`);
+					test.info().annotations.push({ type: 'info', description: `Skip links not found on ${name} - this is acceptable for development` });
 				}
 			});
 
